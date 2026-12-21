@@ -1,0 +1,11 @@
+/.cache/
+/.lake/
+/PORT.md
+
+# Lean files built directly outside Lake
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.ir
+*.ir.sig

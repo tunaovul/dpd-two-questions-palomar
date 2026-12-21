@@ -1,0 +1,154 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Regular graphs and the size of distance pattern distinguishing sets"
+  description: >-
+    For every integer k ≥ 3 there is a finite connected k-regular simple
+    graph with a distance pattern distinguishing set (DPD-set). This
+    answers Question 2 of S. Arumugam’s IWOCA 2009 problem sheet and
+    Problem 4.8.3 of R. Anantha Kumar’s 2013 thesis. The answer to Problem
+    4.8.1 of the thesis is no. For every natural number c there is a finite
+    connected simple graph with a DPD-set in which every DPD-set has more
+    than the diameter plus c elements.
+  authors:
+    - "Tuna Ovul"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tuna Ovul"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C12", "05C75"]
+
+sources:
+  - title: "Regular DPD-graphs, and DPD-number versus diameter"
+    authors:
+      - "Tuna Ovul"
+    contributors:
+      - name: "GPT-6.3 Astra (OpenAI)"
+        role: "AI system that found the regular construction and wrote both Lean proofs"
+      - name: "Claude (Anthropic)"
+        role: "AI system that found the diameter counterexamples and wrote the check statements"
+    id: "https://github.com/tunaovul/dpd-two-questions"
+    type: manuscript
+    location: "https://github.com/tunaovul/dpd-two-questions/tree/b98506e7e9499359e5baab5b67f3de4d78d9243d"
+    relationship: formalizes
+    note: >-
+      The public repository includes the written arguments and their
+      Lean v4.33.1 proofs. The regular graph assertion comes from Theorem A.
+      The family in Theorem 6 proves the unbounded excess assertion of
+      Theorem B.
+    author_endorsement: participated
+  - title: "Distance pattern distinguishing sets in graphs"
+    authors: ["S. Arumugam"]
+    type: manuscript
+    id: "https://tomasz-radzik.github.io/IWOCA/problems/Arumugam1.pdf"
+    location: "IWOCA 2009 problem sheet, Question 2"
+    relationship: background
+    note: "The question asks about regular graphs with a DPD-set for each degree k ≥ 3."
+    author_endorsement: not-contacted
+  - title: "Studies in graph theory – distance related concepts in graphs"
+    authors: ["R. Anantha Kumar"]
+    type: manuscript
+    id: "https://hdl.handle.net/10603/25011"
+    location: "Doctoral thesis, Kalasalingam University, 2013, Section 4.8, p. 91"
+    relationship: background
+    note: >-
+      Problem 4.8.3 asks the regular graph question. Problem 4.8.1 asks
+      whether every connected graph admitting a DPD-set has one of size
+      at most its diameter.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/tunaovul/dpd-two-questions/tree/b98506e7e9499359e5baab5b67f3de4d78d9243d/lean"
+    relationship: builds-on
+    note: >-
+      The Lean v4.33.1 package dpd_two_questions in the source repository
+      supplies all fourteen DPDSets modules. This port updates them for
+      Lean v4.35.0 and Mathlib v4.35.0.
+
+status:
+  scope: >-
+    Both statements concern finite connected simple graphs. A DPD-set M
+    is nonempty and the sets of distances to M are pairwise distinct over
+    all vertices. For every natural number k ≥ 3 the regular construction
+    gives a graph with exactly k neighbours at each vertex and a DPD-set.
+    For every natural number c the other construction gives a graph with
+    at least one DPD-set and with |M| > diam(G) + c for every DPD-set M.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "Codex CLI"
+      tool_setup: >-
+        GPT-6.3 Astra found the regular construction, checked the argument
+        for the diameter question and wrote the Lean proofs. For this port
+        it updated the modules, prepared the Palomar files and checked
+        both answers with Lean v4.35.0.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not recorded"
+      prompting_notes: "The maintainer requested the exact Mathlib statements in Check.lean."
+    - method: agent
+      models: ["Claude"]
+      framework: "not recorded"
+      tool_setup: >-
+        Claude found the family with unbounded excess, checked the regular
+        construction, wrote the theorem statements in Check.lean and
+        rebuilt the source proofs.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not recorded"
+      prompting_notes: "The source note records the division of work and review."
+  spend_usd: "not tracked"
+  notes: >-
+    The human maintainer chose the problems and supplied the thesis.
+    AI systems wrote the mathematical arguments and the Lean proofs.
+
+fidelity:
+  divergences: >-
+    Only the namespace and theorem names change from check_regular and
+    check_excess. Finset.image discards repeated distances. Injectivity
+    ranges over all vertices, including the members of M. The strict
+    inequality in the excess statement holds for every DPD-set in the
+    witness graph, which is also required to admit one.
+
+review:
+  status: "unchecked"
+  reviewers:
+    - "none"
+  notes: >-
+    No human expert has checked this work. The source search did not
+    obtain Germina and Ananthakumar (2011). It covered only the abstract
+    and search excerpts of Jose and Germina (2014) and the abstract of
+    Ananthakumar (2020).
+
+alignment:
+  namespace: "DPDSets"
+  statements:
+    - source: "Theorem A in README.md, existence assertion, and check_regular"
+      lean: "DPDSets.exists_regular"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Solution uses DPDQuestions.proof.1. The construction is a
+        Cartesian product of a cycle and a complete graph.
+    - source: "Theorem B in README.md, unbounded excess from Theorem 6, and check_excess"
+      lean: "DPDSets.excess_unbounded"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Solution uses DPDQuestions.proof.2. With h = 4 and L = 2c + 10,
+        the family has diameter L + 8 and minimum DPD-set size 2L.
+
+acknowledgements: >-
+  S. Arumugam posed the regular graph question. R. Anantha Kumar
+  recorded it and posed the diameter question in his thesis.
+  The formalization uses Lean and Mathlib.
