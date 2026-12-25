@@ -32,7 +32,7 @@ expresses the requirement on all vertices.
 - `DPDSets.excess_unbounded` gives a finite connected simple graph for
   each natural number $c$, including zero. The graph has at least one
   DPD-set and **every** DPD-set $M$ satisfies
-  $|M|>\operatorname{diam}(G)+c$. This statement imposes no regularity
+  $|M|>\mathrm{diam}(G)+c$. This statement imposes no regularity
   condition.
 
 ## Constructions
